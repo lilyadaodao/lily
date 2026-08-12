@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{MRN:0;padding:0;box-sizing:border-box}
+body{font-family:'PingFang SC','Microsoft YaHei','Helvetica Neue',sans-serif;background:#0a0a0a;color:#fff;line-height:1.6}
+#poster{max-width:1200px;MRN:0 auto;padding:40px 30px}
+#hero{text-align:center;padding:50px 30px 40px;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);border-radius:20px;MRN-bottom:30px;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(99,102,241,0.1) 0%,transparent 70%);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:0.5}50%{opacity:1}}
+#hero h1{font-size:36px;font-weight:800;background:linear-gradient(90deg,#818cf8,#c084fc,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;position:relative;z-index:1}
+#hero [s~="sub"]{font-size:16px;color:#94a3b8;MRN-top:12px;position:relative;z-index:1}
+#hero [s~="dr"]{display:inline-block;MRN-top:16px;padding:6px 20px;background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.3);border-radius:30px;font-size:14px;color:#818cf8;position:relative;z-index:1}
+#hero [s~="stats"]{display:flex;justify-content:center;gap:40px;MRN-top:30px;position:relative;z-index:1}
+#hero [s~="si"]{text-align:center}
+#hero [s~="sn"]{font-size:32px;font-weight:800;color:#818cf8}
+#hero [s~="sl"]{font-size:13px;color:#64748b;MRN-top:4px}
+#sec{background:#141421;border-radius:16px;padding:30px;MRN-bottom:24px;border:1px solid #1e1e2e}
+#sec h2{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;MRN-bottom:20px}
+#sec h2 [s~="ic"]{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+[s~="ic-up"]{background:rgba(34,197,94,0.15)}
+[s~="ic-dn"]{background:rgba(239,68,68,0.15)}
+[s~="ic-ti"]{background:rgba(99,102,241,0.15)}
+[s~="ic-dv"]{background:rgba(245,158,11,0.15)}
+[s~="ic-st"]{background:rgba(168,85,247,0.15)}
+#sec [s~="desc"]{font-size:13px;color:#64748b;MRN-bottom:16px}
+[s~="kw-grid"]{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+[s~="kw-item"]{padding:14px 16px;border-radius:12px;display:flex;flex-direction:column;gap:4px}
+[s~="kw-up"]{background:linear-gradient(135deg,rgba(34,197,94,0.08),rgba(34,197,94,0.02));border:1px solid rgba(34,197,94,0.2)}
+[s~="kw-dn"]{background:linear-gradient(135deg,rgba(239,68,68,0.08),rgba(239,68,68,0.02));border:1px solid rgba(239,68,68,0.2)}
+[s~="kw-en"]{font-size:15px;font-weight:700;color:#f1f5f9}
+[s~="kw-zh"]{font-size:13px;color:#94a3b8}
+[s~="kw-meta"]{display:flex;gap:12px;font-size:12px;color:#64748b;MRN-top:4px}
+[s~="kw-up"] [s~="kw-meta"] [s~="gr"]{color:#4ade80}
+[s~="kw-dn"] [s~="kw-meta"] [s~="gr"]{color:#f87171}
+[s~="ti-card"]{background:#1a1a2e;border-radius:12px;padding:20px;MRN-bottom:16px;border-left:4px solid #818cf8}
+[s~="ti-card"] [s~="cat"]{font-size:12px;color:#818cf8;font-weight:600;text-transform:uppercase;letter-spacing:1px;MRN-bottom:8px}
+[s~="ti-card"] [s~="tx"]{font-size:16px;color:#f1f5f9;font-weight:600;MRN-bottom:8px}
+[s~="ti-card"] [s~="kws"]{display:flex;flex-wrap:wrap;gap:6px}
+[s~="ti-card"] [s~="k"]{padding:3px 10px;background:rgba(99,102,241,0.1);border-radius:6px;font-size:12px;color:#a5b4fc}
+[s~="dv-card"]{background:#1a1a2e;border-radius:12px;padding:20px;MRN-bottom:16px;border-left:4px solid #f59e0b}
+[s~="dv-card"] [s~="dh"]{display:flex;align-items:center;gap:10px;MRN-bottom:12px}
+[s~="dv-card"] [s~="dn"]{width:32px;height:32px;border-radius:8px;background:rgba(245,158,11,0.15);color:#f59e0b;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center}
+[s~="dv-card"] [s~="dt"]{font-size:17px;font-weight:700;color:#f1f5f9}
+[s~="dv-card"] [s~="db"]{font-size:14px;color:#cbd5e1;MRN-bottom:10px}
+[s~="dv-card"] [s~="dp"]{list-style:none;padding-left:0}
+[s~="dv-card"] [s~="dp"] li{padding:4px 0 4px 20px;position:relative;font-size:13px;color:#94a3b8}
+[s~="dv-card"] [s~="dp"] li::before{content:'▸';position:absolute;left:0;color:#f59e0b}
+[s~="st-table"]{width:100%;border-collapse:collapse;font-size:14px}
+[s~="st-table"] th{background:#1e1e2e;padding:12px 16px;text-align:left;font-weight:600;color:#818cf8;border-bottom:2px solid #2e2e3e}
+[s~="st-table"] td{padding:12px 16px;border-bottom:1px solid #1e1e2e;color:#cbd5e1}
+[s~="st-table"] tr:hover td{background:rgba(99,102,241,0.03)}
+[s~="st-table"] [s~="uc"]{color:#4ade80}
+[s~="st-table"] [s~="dc"]{color:#f87171}
+[s~="cmp-grid"]{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+[s~="cmp-col"]{border-radius:12px;padding:20px}
+[s~="cmp-up"]{background:linear-gradient(135deg,rgba(34,197,94,0.05),rgba(34,197,94,0.01));border:1px solid rgba(34,197,94,0.15)}
+[s~="cmp-dn"]{background:linear-gradient(135deg,rgba(239,68,68,0.05),rgba(239,68,68,0.01));border:1px solid rgba(239,68,68,0.15)}
+[s~="cmp-col"] h3{font-size:18px;MRN-bottom:16px;display:flex;align-items:center;gap:8px}
+[s~="cmp-up"] h3{color:#4ade80}
+[s~="cmp-dn"] h3{color:#f87171}
+[s~="cmp-col"] ul{list-style:none;padding:0}
+[s~="cmp-col"] ul li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:14px;color:#cbd5e1;display:flex;justify-content:space-between;align-items:center}
+[s~="cmp-col"] ul li:last-child{border-bottom:none}
+[s~="cmp-col"] ul li [s~="pct"]{font-weight:700;font-size:13px}
+#footer{text-align:center;padding:30px;color:#475569;font-size:13px}
+#footer [s~="div"]{width:60px;height:3px;background:linear-gradient(90deg,#818cf8,#c084fc);MRN:0 auto 16px;border-radius:2px}
+@media(max-width:768px){[s~="cmp-grid"]{grid-template-columns:1fr}#hero h1{font-size:24px}#hero [s~="stats"]{gap:20px}[s~="kw-grid"]{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="poster">
+
+<div id="hero">
+  <h1>跨境半自主男装 · 热词趋势分析与标题开发建议</h1>
+  <div s="sub">基于电商热词 + 社媒热词双维度数据，聚焦男装品类上升/下降趋势</div>
+  <div s="dr">数据周期：2026.07.13 — 2026.08.11</div>
+  <div s="stats">
+    <div s="si"><div s="sn">500+</div><div s="sl">电商热词</div></div>
+    <div s="si"><div s="sn">500+</div><div s="sl">社媒热词</div></div>
+    <div s="si"><div s="sn">30+</div><div s="sl">男装上升词</div></div>
+    <div s="si"><div s="sn">15+</div><div s="sl">男装下降词</div></div>
+  </div>
+</div>
+
+<div id="sec">
+  <h2><div s="ic ic-up">📈</div><span>男装相关上升热词 TOP 榜</span></h2>
+  <div s="desc">以下为电商+社媒双渠道中与男装强相关的上升热词，按环比增长率排序</div>
+  <div s="kw-grid">
+    <div s="kw-item kw-up"><div s="kw-en">sweats / sweatpant</div><div s="kw-zh">运动卫衣 / 运动裤</div><div s="kw-meta"><span s="gr">电商上新环比 +5057%~21478%</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">cargo pant</div><div s="kw-zh">工装裤</div><div s="kw-meta"><span s="gr">电商 +1137% / 社媒 +1937%</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">oversize / oversized</div><div s="kw-zh">超大廓形</div><div s="kw-meta"><span s="gr">电商 +826% / 社媒 +278%</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">denim short / trouser</div><div s="kw-zh">牛仔短裤/长裤</div><div s="kw-meta"><span s="gr">电商 +741%~743%</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">linen pant</div><div s="kw-zh">亚麻裤</div><div s="kw-meta"><span s="gr">电商 +1460% / 社媒 +905%</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">shirt-jkt / men shirt-jkt</div><div s="kw-zh">衬衫式夹克</div><div s="kw-meta"><span s="gr">电商 +4217%</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">flannel / flannel shirt</div><div s="kw-zh">法兰绒衬衫</div><div s="kw-meta"><span s="gr">社媒 +300% / 185640搜索</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">work pant</div><div s="kw-zh">工装长裤</div><div s="kw-meta"><span s="gr">电商 +432% / 社媒 +1610%</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">retro wash</div><div s="kw-zh">复古水洗</div><div s="kw-meta"><span s="gr">电商 +333% / 社媒 +340%</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">henley long sleeve</div><div s="kw-zh">亨利领长袖</div><div s="kw-meta"><span s="gr">电商 +132% / 社媒 +245%</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">half-zip pullover</div><div s="kw-zh">半拉链套头衫</div><div s="kw-meta"><span s="gr">电商 +384%</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">trucker jacket</div><div s="kw-zh">牛仔卡车夹克</div><div s="kw-meta"><span s="gr">社媒 +254% / 20800搜索</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">coach jacket</div><div s="kw-zh">教练夹克</div><div s="kw-meta"><span s="gr">社媒 +171% / 29490搜索</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">quarter zip</div><div s="kw-zh">1/4拉链</div><div s="kw-meta"><span s="gr">社媒 +106% / 349100搜索</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">rugby shirt</div><div s="kw-zh">橄榄球衬衫</div><div s="kw-meta"><span s="gr">社媒 +310% / 122420搜索</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">gorpcore</div><div s="kw-zh">户外机能风</div><div s="kw-meta"><span s="gr">社媒 +277% / 201400搜索</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">chambray shirt</div><div s="kw-zh">钱布雷衬衫</div><div s="kw-meta"><span s="gr">社媒 +198% / 90550搜索</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">relaxed / baggy jeans</div><div s="kw-zh">宽松牛仔裤</div><div s="kw-meta"><span s="gr">电商 +500% / 社媒 +104%</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">y2k mens</div><div s="kw-zh">千禧男装风</div><div s="kw-meta"><span s="gr">电商 +89% / 社媒 +9910%</span></div></div>
+    <div s="kw-item kw-up"><div s="kw-en">old money outfit</div><div s="kw-zh">老钱风穿搭</div><div s="kw-meta"><span s="gr">社媒 +320%</span></div></div>
+  </div>
+</div>
+
+<div id="sec">
+  <h2><div s="ic ic-dn">📉</div><span>男装相关下降热词 · 避坑指南</span></h2>
+  <div s="desc">以下热词热度正在下降，开发选品时需谨慎，避免滞销风险</div>
+  <div s="kw-grid">
+    <div s="kw-item kw-dn"><div s="kw-en">4th july / july 4th</div><div s="kw-zh">美国独立日主题</div><div s="kw-meta"><span s="gr">节日已过，热度骤降</span></div></div>
+    <div s="kw-item kw-dn"><div s="kw-en">american flag shirt</div><div s="kw-zh">美国国旗T恤</div><div s="kw-meta"><span s="gr">节日退潮，季节性下坡</span></div></div>
+    <div s="kw-item kw-dn"><div s="kw-en">world cup jersey</div><div s="kw-zh">世界杯球衣</div><div s="kw-meta"><span s="gr">赛事结束，需求消失</span></div></div>
+    <div s="kw-item kw-dn"><div s="kw-en">summer vacation tops</div><div s="kw-zh">夏季度假上衣</div><div s="kw-meta"><span s="gr">夏末转秋，季节切换</span></div></div>
+    <div s="kw-item kw-dn"><div s="kw-en">summer linen pants</div><div s="kw-zh">夏季亚麻裤</div><div s="kw-meta"><span s="gr">进入秋季，需求转移</span></div></div>
+    <div s="kw-item kw-dn"><div s="kw-en">milk silk</div><div s="kw-zh">牛奶丝面料</div><div s="kw-meta"><span s="gr">夏季面料退潮</span></div></div>
+    <div s="kw-item kw-dn"><div s="kw-en">patriotic</div><div s="kw-zh">爱国主题</div><div s="kw-meta"><span s="gr">独立日过后热度下降</span></div></div>
+    <div s="kw-item kw-dn"><div s="kw-en">hi vis / high visibility</div><div s="kw-zh">高可见度反光面料</div><div s="kw-meta"><span s="gr">夏季工装需求减少</span></div></div>
+    <div s="kw-item kw-dn"><div s="kw-en">rainbow / pride month</div><div s="kw-zh">彩虹/骄傲月主题</div><div s="kw-meta"><span s="gr">6月骄傲月已过</span></div></div>
+    <div s="kw-item kw-dn"><div s="kw-en">paris fashion week</div><div s="kw-zh">巴黎时装周</div><div s="kw-meta"><span s="gr">时装周结束，热度回落</span></div></div>
+    <div s="kw-item kw-dn"><div s="kw-en">miami swim week</div><div s="kw-zh">迈阿密泳装周</div><div s="kw-meta"><span s="gr">活动结束，泳装退潮</span></div></div>
+    <div s="kw-item kw-dn"><div s="kw-en">sequin</div><div s="kw-zh">亮片元素</div><div s="kw-meta"><span s="gr">派对季结束，需求下降</span></div></div>
+  </div>
+</div>
+
+<div id="sec">
+  <h2><div s="ic ic-ti">📝</div><span>标题建议 · 基于上升热词</span></h2>
+  <div s="desc">结合上升热词和半自主男装品类特点，给出以下标题模板和关键词组合建议</div>
+
+  <div s="ti-card"><div s="cat">卫衣/运动裤品类</div><div s="tx">Men's Oversized Sweatpants Casual Drawstring Jogger Pants Retro Wash Sweat Shorts</div><div s="kws"><span s="k">oversized</span><span s="k">sweatpants</span><span s="k">drawstring</span><span s="k">retro wash</span><span s="k">casual</span></div></div>
+
+  <div s="ti-card"><div s="cat">工装裤品类</div><div s="tx">Men's Cargo Pants Relaxed Fit Work Trousers with Multi Pockets Washed Tactical Pants</div><div s="kws"><span s="k">cargo pants</span><span s="k">relaxed fit</span><span s="k">work trousers</span><span s="k">washed</span><span s="k">tactical</span></div></div>
+
+  <div s="ti-card"><div s="cat">牛仔品类</div><div s="tx">Men's Baggy Wide Leg Jeans Denim Shorts Retro Wash Relaxed Fit Tapered Jeans</div><div s="kws"><span s="k">baggy jeans</span><span s="k">wide leg</span><span s="k">denim shorts</span><span s="k">retro wash</span><span s="k">relaxed fit</span></div></div>
+
+  <div s="ti-card"><div s="cat">衬衫/Shirt-Jkt品类</div><div s="tx">Men's Oversized Shirt-Jkt Flannel Shirt Jacket Quarter Zip Pullover Hoodie Layered Long Sleeve</div><div s="kws"><span s="k">shirt-jkt</span><span s="k">flannel</span><span s="k">quarter zip</span><span s="k">oversized</span><span s="k">layered</span></div></div>
+
+  <div s="ti-card"><div s="cat">外套/夹克品类</div><div s="tx">Men's Trucker Jacket Coach Jacket Gorpcore Windbreaker Reversible Nylon Pilot Jacket</div><div s="kws"><span s="k">trucker jacket</span><span s="k">coach jacket</span><span s="k">gorpcore</span><span s="k">reversible</span><span s="k">nylon</span></div></div>
+
+  <div s="ti-card"><div s="cat">亚麻/休闲裤品类</div><div s="tx">Men's Linen Pants Elastic Waist Relaxed Fit Trousers Pleated Work Pant Autumn Outfit</div><div s="kws"><span s="k">linen pants</span><span s="k">elastic waist</span><span s="k">pleated</span><span s="k">work pant</span><span s="k">autumn outfit</span></div></div>
+
+  <div s="ti-card"><div s="cat">针织/毛衣品类</div><div s="tx">Men's Half Zip Pullover Henley Long Sleeve Cable Knit Sweater Quarter Zip Fleece Top</div><div s="kws"><span s="k">half zip</span><span s="k">henley</span><span s="k">cable knit</span><span s="k">quarter zip</span><span s="k">fleece</span></div></div>
+
+  <div s="ti-card"><div s="cat">风格趋势叠加</div><div s="tx">Men's Y2K Retro 90s Old Money Aesthetic Gorpcore Streetwear Outfit Fall Winter</div><div s="kws"><span s="k">y2k</span><span s="k">retro 90s</span><span s="k">old money</span><span s="k">gorpcore</span><span s="k">fall winter</span></div></div>
+</div>
+
+<div id="sec">
+  <h2><div s="ic ic-dv">🎯</div><span>开发建议 · 6大方向</span></h2>
+
+  <div s="dv-card">
+    <div s="dh"><div s="dn">1</div><div s="dt">秋季卫衣运动套装：抓住sweats/sweatpant超级上升期</div></div>
+    <div s="db">sweats类目电商上新环比暴涨500%-21000%，是当前最强上升品类。结合oversize趋势，开发宽松版卫衣+运动裤套装。</div>
+    <ul s="dp"><li>面料：280-320g纯棉抓绒，秋季保暖需求</li><li>版型：oversized廓形，落肩设计，罗纹下摆</li><li>颜色：黑色/灰色/深藏青为基础，加入retro wash做旧感</li><li>价格带：$8-15（半自主优势区间）</li><li>标题核心词：oversized sweatpants / casual sweat / retro wash / drawstring</li></ul>
+  </div>
+
+  <div s="dv-card">
+    <div s="dh"><div s="dn">2</div><div s="dt">工装裤全线布局：cargo pant + work pant双线并行</div></div>
+    <div s="db">工装裤在电商（+1137%）和社媒（+1937%）双渠道暴涨，work pant社媒更暴增1610%。多口袋功能裤正成为秋季男装核心品类。</div>
+    <ul s="dp"><li>开发3种版型：直筒工装裤 / 宽松阔腿工装裤 / 锥形修身工装裤</li><li>面料：帆布棉 / 涤棉混纺 / 尼龙面料（gorpcore风格）</li><li>颜色：卡其色/军绿色/黑色/深棕色</li><li>卖点：多口袋设计 + 松紧腰 + 洗水做旧感</li><li>标题核心词：cargo pants / work trousers / washed cargo / tactical / relaxed fit</li></ul>
+  </div>
+
+  <div s="dv-card">
+    <div s="dh"><div s="dn">3</div><div s="dt">牛仔品类升级：从基础款到retro wash/宽松廓形</div></div>
+    <div s="db">denim short（+741%）、denim trouser（+743%）、relaxed jeans（+500%）、baggy jeans（社媒1048200搜索量）全面上升。retro wash工艺成为关键差异化。</div>
+    <ul s="dp"><li>开发方向：宽松直筒牛仔裤 / baggy阔腿牛仔裤 / 牛仔短裤 / trucker牛仔夹克</li><li>工艺重点：retro wash复古水洗、acid wash酸洗、distressed破洞做旧</li><li>颜色：中蓝色/深蓝色/黑色/灰白色（水洗效果）</li><li>避免开发：紧身修身牛仔裤（slim fit热度下降）、紫色牛仔裤（下降词）</li><li>标题核心词：baggy jeans / retro wash / denim shorts / trucker jacket / wide leg</li></ul>
+  </div>
+
+  <div s="dv-card">
+    <div s="dh"><div s="dn">4</div><div s="dt">衬衫式夹克(Shirt-Jkt)+法兰绒：秋季过渡期杀手品类</div></div>
+    <div s="db">shirt-jkt电商暴增4217%，flannel衬衫社媒搜索量185640。秋季过渡期需求旺盛，是半自主男装的高利润品类。</div>
+    <ul s="dp"><li>开发品类：法兰绒衬衫夹克 / overshirt / 摇粒绒衬里衬衫外套</li><li>面料：法兰绒 / 灯芯绒 / 羊毛混纺</li><li>颜色：格子图案（红黑/绿黑/蓝白）/ 纯色（卡其/橄榄绿/深蓝）</li><li>卖点：可内搭T恤/亨利领，单穿叠穿两用</li><li>标题核心词：shirt-jkt / flannel shirt / shirt jacket / corduroy / overshirt</li></ul>
+  </div>
+
+  <div s="dv-card">
+    <div s="dh"><div s="dn">5</div><div s="dt">半拉链/亨利领针织：社媒高搜索量品类</div></div>
+    <div s="db">half-zip pullover（+384%）、quarter zip（社媒349100搜索）、henley long sleeve（电商+132%/社媒+245%）。针织品类正从基础圆领向设计感领型升级。</div>
+    <ul s="dp"><li>开发品类：半拉链套头衫 / 1/4拉链毛衣 / 亨利领长袖T恤</li><li>面料：美利奴羊毛混纺 / 棉质针织 / 抓绒</li><li>版型：relaxed fit / oversized</li><li>颜色：驼色/深绿/深蓝/酒红/炭灰</li><li>标题核心词：half zip / quarter zip / henley / pullover / fleece top</li></ul>
+  </div>
+
+  <div s="dv-card">
+    <div s="dh"><div s="dn">6</div><div s="dt">风格标签叠加：Y2K + Gorpcore + Old Money三风合一</div></div>
+    <div s="db">y2k mens社媒暴增9910%，gorpcore搜索量201400，old money outfit社媒+320%。三种风格可叠加到不同品类中提升搜索曝光。</div>
+    <ul s="dp"><li>Y2K风格 → 叠加到：oversized连帽衫 / 宽松牛仔裤 / 图案T恤</li><li>Gorpcore风格 → 叠加到：尼龙夹克 / 工装裤 / 防水面料外套</li><li>Old Money风格 → 叠加到：针织毛衣 / Polo衫 / 西装外套 / 亚麻裤</li><li>标题加入风格词可增加搜索流量入口</li><li>注意：避免在标题中堆砌过多风格词，每条标题最多2个风格标签</li></ul>
+  </div>
+</div>
+
+<div id="sec">
+  <h2><div s="ic ic-st">⚡</div><span>核心策略：上升词切入 vs 下降词退出</span></h2>
+  <div s="cmp-grid">
+    <div s="cmp-col cmp-up">
+      <h3>✅ 加速开发（上升词）</h3>
+      <ul>
+        <li><span>卫衣运动套装</span><span s="pct" style="color:#4ade80;">+5057%~21478%</span></li>
+        <li><span>工装裤/多口袋裤</span><span s="pct" style="color:#4ade80;">+1137%~1937%</span></li>
+        <li><span>宽松廓形Oversized</span><span s="pct" style="color:#4ade80;">+826%</span></li>
+        <li><span>衬衫式夹克Shirt-Jkt</span><span s="pct" style="color:#4ade80;">+4217%</span></li>
+        <li><span>亚麻裤（秋季款）</span><span s="pct" style="color:#4ade80;">+1460%</span></li>
+        <li><span>复古水洗牛仔</span><span s="pct" style="color:#4ade80;">+741%</span></li>
+        <li><span>半拉链/亨利领针织</span><span s="pct" style="color:#4ade80;">+384%</span></li>
+        <li><span>法兰绒衬衫</span><span s="pct" style="color:#4ade80;">+300%</span></li>
+        <li><span>教练夹克/Trucker</span><span s="pct" style="color:#4ade80;">+254%</span></li>
+        <li><span>Y2K/Gorpcore风格</span><span s="pct" style="color:#4ade80;">+9910%</span></li>
+      </ul>
+    </div>
+    <div s="cmp-col cmp-dn">
+      <h3>⛔ 暂缓开发（下降词）</h3>
+      <ul>
+        <li><span>美国独立日主题服饰</span><span s="pct" style="color:#f87171;">节日已过</span></li>
+        <li><span>世界杯球衣</span><span s="pct" style="color:#f87171;">赛事结束</span></li>
+        <li><span>爱国主题/国旗元素</span><span s="pct" style="color:#f87171;">需求消失</span></li>
+        <li><span>夏季度假上衣</span><span s="pct" style="color:#f87171;">季节切换</span></li>
+        <li><span>夏季亚麻裤</span><span s="pct" style="color:#f87171;">转入秋季</span></li>
+        <li><span>牛奶丝面料</span><span s="pct" style="color:#f87171;">夏季退潮</span></li>
+        <li><span>亮片元素</span><span s="pct" style="color:#f87171;">派对季结束</span></li>
+        <li><span>高可见度反光面料</span><span s="pct" style="color:#f87171;">需求减少</span></li>
+        <li><span>彩虹/骄傲月主题</span><span s="pct" style="color:#f87171;">6月已过</span></li>
+        <li><span>巴黎时装周/泳装周</span><span s="pct" style="color:#f87171;">活动结束</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="sec">
+  <h2><div s="ic ic-st">📊</div><span>标题关键词组合策略表</span></h2>
+  <table s="st-table">
+    <thead><tr><th>品类</th><th>核心词（必须）</th><th>趋势词（建议加入）</th><th>风格词（可选叠加）</th><th>避坑词</th></tr></thead>
+    <tbody>
+      <tr><td>卫衣/运动裤</td><td>sweatpants / hoodie / pullover</td><td s="uc">oversized / retro wash / drawstring</td><td>y2k / grunge</td><td s="dc">slim fit / milk silk</td></tr>
+      <tr><td>工装裤</td><td>cargo pants / work trousers</td><td s="uc">washed / relaxed fit / tactical</td><td>gorpcore / streetwear</td><td s="dc">hi vis / skinny</td></tr>
+      <tr><td>牛仔裤</td><td>jeans / denim</td><td s="uc">baggy / wide leg / retro wash</td><td>y2k / retro 90s</td><td s="dc">slim fit / purple / skinny</td></tr>
+      <tr><td>牛仔短裤</td><td>denim shorts</td><td s="uc">frayed / retro wash / relaxed</td><td>streetwear</td><td s="dc">summer only</td></tr>
+      <tr><td>衬衫/Shirt-Jkt</td><td>shirt-jkt / flannel shirt</td><td s="uc">oversized / corduroy / overshirt</td><td>old money / retro</td><td s="dc">slim fit / milk silk</td></tr>
+      <tr><td>夹克/外套</td><td>jacket / coat</td><td s="uc">trucker / coach / reversible / gorpcore</td><td>gorpcore / utility</td><td s="dc">hi vis / patriotic</td></tr>
+      <tr><td>针织衫</td><td>pullover / sweater</td><td s="uc">half zip / quarter zip / henley</td><td>old money / minimalist</td><td s="dc">sequin / slim</td></tr>
+      <tr><td>休闲裤</td><td>pants / trousers</td><td s="uc">linen / pleated / elastic waist</td><td>old money / casual luxury</td><td s="dc">summer linen / milk silk</td></tr>
+      <tr><td>T恤</td><td>t-shirt / tee</td><td s="uc">oversized / heavyweight / graphic</td><td>y2k / retro 90s</td><td s="dc">patriotic / american flag</td></tr>
+      <tr><td>Polo衫</td><td>polo shirt</td><td s="uc">jersey polo / golf polo</td><td>old money / business casual</td><td s="dc">world cup jersey</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div id="footer">
+  <div s="div"></div>
+  <div>跨境半自主男装 · 热词趋势分析与标题开发建议</div>
+  <div style="MRN-top:6px;">数据来源：电商热词500+ / 社媒热词500+ | 分析周期：2026.07.13-2026.08.11</div>
+  <div style="MRN-top:6px;color:#334155;">本报告基于热词环比增长率、搜索量、上新数、帖子发布数等多维度数据综合分析生成</div>
+</div>
+
+</div>
+</body>
+</html>
